@@ -499,6 +499,13 @@ async function handleElevenLabs(req, res) {
     });
     if (!upstream.ok) {
       const errText = await upstream.text().catch(() => "");
+      if (upstream.status === 404 || errText.includes("voice_not_found")) {
+        try {
+          const fallbackBuf = await synthesizeEdgeTtsOnce(trimmed, "en-NG-AbeoNeural", 0.98, 1.0);
+          res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": fallbackBuf.length, "Cache-Control": "no-store" });
+          return res.end(fallbackBuf);
+        } catch {}
+      }
       return sendJson(res, upstream.status, { error: errText || `ElevenLabs error ${upstream.status}` });
     }
     const buf = Buffer.from(await upstream.arrayBuffer());
