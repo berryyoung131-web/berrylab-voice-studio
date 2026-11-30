@@ -477,7 +477,15 @@ async function handleElevenLabs(req, res) {
     const stored = loadServerKeys(getAuthenticatedActor(req)?.uid);
     const key = String(apiKey || stored.elevenlabs || "").trim();
     if (!trimmed) return sendJson(res, 400, { error: "Text is required." });
-    if (!key) return sendJson(res, 400, { error: "ElevenLabs API key is not configured." });
+    if (!key) {
+      try {
+        const fallbackBuf = await synthesizeEdgeTtsOnce(trimmed, "en-NG-AbeoNeural", 0.98, 1.0);
+        res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": fallbackBuf.length, "Cache-Control": "no-store" });
+        return res.end(fallbackBuf);
+      } catch {
+        return sendJson(res, 400, { error: "ElevenLabs API key is not configured." });
+      }
+    }
 
     const upstream = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`, {
       method: "POST",
