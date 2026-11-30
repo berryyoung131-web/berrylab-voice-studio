@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>BerryLab.voice — AI Voiceover Production Studio</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+
+    <!-- 1. Dark Forest-Green Left Sidebar -->
+    <aside class="sidebar" id="appSidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M4 14v0M9 9v10M14 5v18M19 8v12M24 12v4" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">BerryLab<span class="brand-dot">.voice</span></div>
+          <div class="brand-sub">Audio Studio</div>
+        </div>
+        <button type="button" class="mobile-close-btn" id="closeSidebarBtn" aria-label="Close navigation">×</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Workspace</div>
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span class="nav-text">
+            <strong>Dashboard</strong>
+            <small>Production HQ</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="projects">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-text">
+            <strong>My Projects</strong>
+            <small>Manage &amp; archive</small>
+          </span>
+        </button>
+
+        <div class="nav-group-label">Create &amp; Narrate</div>
+        <button type="button" class="nav-item" data-view="tts">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          <span class="nav-text">
+            <strong>Script &amp; Voice Studio</strong>
+            <small>Write &amp; narrate</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="generator">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 8.5L22 9.3L17 14L18.2 21L12 17.8L5.8 21L7 14L2 9.3L9 8.5Z"/></svg>
+          <span class="nav-text">
+            <strong>AI Script Generator</strong>
+            <small>Templates &amp; drafts</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="doctor">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span class="nav-text">
+            <strong>Script Doctor</strong>
+            <small>10-point quality audit</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="factcheck">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="nav-text">
+            <strong>Fact Checker</strong>
+            <small>Verify claims &amp; dates</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="pronunciation">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="nav-text">
+            <strong>Pronunciation</strong>
+            <small>Names &amp; phonetics</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="voicestudio">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span class="nav-text">
+            <strong>Voice Studio</strong>
+            <small>Multi-speaker &amp; sections</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="voices">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-text">
+            <strong>Voice Library</strong>
+            <small>Explore voices</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="scenes">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20M8 4v16M16 4v16"/></svg>
+          <span class="nav-text">
+            <strong>Scene Breakdown</strong>
+            <small>10-point storyboard</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="images">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span class="nav-text">
+            <strong>Image Studio</strong>
+            <small>Visuals &amp; covers</small>
+          </span>
+        </button>
+
+        <div class="nav-group-label">Audio &amp; Media Tools</div>
+        <button type="button" class="nav-item" data-view="transcribe">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="nav-text">
+            <strong>Transcription</strong>
+            <small>Audio to text</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="translate">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="nav-text">
+            <strong>Translation</strong>
+            <small>Multilingual dub</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="clone">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="nav-text">
+            <strong>Voice Cloning</strong>
+            <small>Custom voice</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="extractor">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span class="nav-text">
+            <strong>Audio Extractor</strong>
+            <small>Video to audio</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="sfx">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-7 4 14 4-10 2 5 2-2h3"/></svg>
+          <span class="nav-text">
+            <strong>Sound Effects</strong>
+            <small>Add audio magic</small>
+          </span>
+        </button>
+
+        <div class="nav-group-label">Library &amp; System</div>
+        <button type="button" class="nav-item" data-view="exports">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="nav-text">
+            <strong>Export Centre</strong>
+            <small>DOCX, PDF, SRT, ZIP</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="history">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="nav-text">
+            <strong>Audio History</strong>
+            <small>Generated clips</small>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="nav-text">
+            <strong>Settings</strong>
+            <small>Providers &amp; API</small>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Bottom Brand Promo -->
+      <div class="sidebar-promo">
+        <svg class="africa-motif" viewBox="0 0 120 42" fill="none" aria-hidden="true">
+          <path d="M8 32C22 14 38 14 52 28C66 40 84 10 112 20" stroke="rgba(16,185,129,0.45)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="92" cy="14" r="6" fill="rgba(16,185,129,0.22)"/>
+          <circle cx="28" cy="18" r="3" fill="rgba(16,185,129,0.35)"/>
+        </svg>
+        <div class="promo-title">African Voices. Global Impact.</div>
+        <div class="promo-sub">Create. Inspire. Share.</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Wrapper -->
+    <div class="workspace-shell">
+      <!-- 2. Main Workspace Top Header -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button type="button" class="mobile-menu-btn" id="openSidebarBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="global-search-wrap">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="globalSearchInput" class="global-search-input" placeholder="Search voices, features..." aria-label="Search voices and features" />
+          </div>
+        </div>
+
+        <div class="top-bar-right">
+          <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Theme mode">
+            <button type="button" class="theme-btn" data-theme-mode="light" title="Light mode" aria-label="Light mode">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </button>
+            <button type="button" class="theme-btn" data-theme-mode="dark" title="Dark mode" aria-label="Dark mode">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button type="button" class="theme-btn active" data-theme-mode="system" title="System mode" aria-label="System mode">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </button>
+          </div>
+          <button type="button" class="profile-chip" id="profileMenuBtn" title="Active voice profile">
+            <img id="headerAvatar" src="assets/abeo.jpg" alt="Profile" class="profile-avatar" />
+          </button>
+          <button type="button" class="btn-secondary btn-sm" id="authHeaderBtn">Sign In</button>
+        </div>
+      </header>
+
+      <!-- Workspace Content Area -->
+      <main class="main-content">
+        <!-- Mint-Green Wave Heading Area -->
+        <section class="page-hero">
+          <svg class="mint-wave-bg" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,96 C260,18 520,136 820,64 C990,22 1100,48 1200,72 L1200,140 L0,140 Z" fill="rgba(16,185,129,0.06)"/>
+            <path d="M0,114 C320,56 640,140 940,78 C1080,48 1150,74 1200,90 L1200,140 L0,140 Z" fill="rgba(16,185,129,0.045)"/>
+          </svg>
+          <div class="hero-copy">
+            <h1 class="hero-title" id="pageTitle">African Voices. <em class="serif-italic">Global Storytelling.</em></h1>
+            <p class="hero-subtitle" id="pageSubtitle">Choose a voice, write your script, and generate studio-quality voiceovers.</p>
+          </div>
+          <div class="autosave-badge" id="autosaveStatus">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Auto-saved</span>
+          </div>
+        </section>
+
+        <!-- VIEW 0: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="dash-hero">
+            <div>
+              <h2 class="dash-hero-title">Production Headquarters</h2>
+              <p class="dash-hero-sub">Write scripts, generate natural voiceovers, and prepare complete video production packages.</p>
+            </div>
+            <div class="dash-hero-actions">
+              <button type="button" class="btn-secondary" id="dashOpenStudioBtn">Open Script Studio</button>
+              <button type="button" class="btn-emerald" id="dashNewProjectBtn">+ New Project</button>
+            </div>
+          </div>
+
+          <div class="stat-grid" id="dashStatGrid">
+            <div class="stat-card">
+              <span class="stat-label">Total Projects</span>
+              <strong class="stat-value" id="statProjects">0</strong>
+              <span class="stat-sub" id="statActiveProjects">0 active</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Total Scripts</span>
+              <strong class="stat-value" id="statScripts">0</strong>
+              <span class="stat-sub" id="statWords">0 total words</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Generated Audio</span>
+              <strong class="stat-value" id="statAudio">0</strong>
+              <span class="stat-sub">Saved clips</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Production Time</span>
+              <strong class="stat-value" id="statDuration">0m</strong>
+              <span class="stat-sub">Est. narration</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Workspace Storage</span>
+              <strong class="stat-value" id="statStorage">0 KB</strong>
+              <span class="stat-sub" id="statSyncState">Synced to server</span>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Recent Projects &amp; Drafts</h2>
+                <button type="button" class="link-btn" id="dashSeeAllProjectsBtn">Manage All</button>
+              </div>
+              <div class="dash-list" id="dashRecentProjects"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Quick Start Templates</h2>
+                <span class="muted-small">1-click setup</span>
+              </div>
+              <div class="template-grid" id="dashTemplates">
+                <button type="button" class="template-card" data-template="football-doc">
+                  <strong>Football Documentary</strong>
+                  <span>Cinematic narration • 0.94x</span>
+                </button>
+                <button type="button" class="template-card" data-template="ghana-trending">
+                  <strong>Ghanaian Trending</strong>
+                  <span>Conversational • 1.00x</span>
+                </button>
+                <button type="button" class="template-card" data-template="tactical">
+                  <strong>Tactical Analysis</strong>
+                  <span>Crisp explainer • 1.05x</span>
+                </button>
+                <button type="button" class="template-card" data-template="youtube-explainer">
+                  <strong>YouTube Explainer</strong>
+                  <span>Engaging hook • 1.02x</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <div class="dash-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Completed Voiceovers</h2>
+                <button type="button" class="link-btn" id="dashSeeAllAudioBtn">Audio History</button>
+              </div>
+              <div class="dash-list" id="dashRecentAudio"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Recently Exported Files</h2>
+                <span class="muted-small">TXT • SRT • WAV</span>
+              </div>
+              <div class="dash-list" id="dashRecentExports"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 0B: MY PROJECTS -->
+        <section class="view" id="view-projects">
+          <div class="projects-toolbar">
+            <div class="projects-filters">
+              <input type="search" id="myProjectsSearch" class="studio-input" style="max-width:260px;" placeholder="Search projects..." aria-label="Search my projects" />
+              <select id="myProjectsStatusFilter" class="studio-select" style="max-width:190px;" aria-label="Filter by status">
+                <option value="active">Active Projects</option>
+                <option value="all">All (incl. Archived)</option>
+                <option value="Draft">Draft</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Ready for Voiceover">Ready for Voiceover</option>
+                <option value="Voiceover Generated">Voiceover Generated</option>
+                <option value="Production Ready">Production Ready</option>
+                <option value="Completed">Completed</option>
+                <option value="archived">Archived Only</option>
+              </select>
+              <select id="myProjectsSort" class="studio-select" style="max-width:180px;" aria-label="Sort projects">
+                <option value="recent">Sort: Last Updated</option>
+                <option value="title">Sort: Title (A–Z)</option>
+                <option value="status">Sort: Status</option>
+              </select>
+            </div>
+            <button type="button" class="btn-emerald" id="myProjectsNewBtn">+ Create Project</button>
+          </div>
+          <div class="projects-grid" id="myProjectsGrid"></div>
+        </section>
+
+        <!-- VIEW 1: STUDIO -->
+        <section class="view" id="view-tts">
+          <!-- 5. 4-Step Workflow Progress Indicator -->
+          <div class="stepper" id="workflowStepper" aria-label="Voiceover workflow">
+            <button type="button" class="step-item completed" data-step="1">
+              <span class="step-num">1</span>
+              <span class="step-label">Voice</span>
+            </button>
+            <div class="step-line"></div>
+            <button type="button" class="step-item active" data-step="2">
+              <span class="step-num">2</span>
+              <span class="step-label">Script</span>
+            </button>
+            <div class="step-line"></div>
+            <button type="button" class="step-item" data-step="3">
+              <span class="step-num">3</span>
+              <span class="step-label">Delivery</span>
+            </button>
+            <div class="step-line"></div>
+            <button type="button" class="step-item" data-step="4">
+              <span class="step-num">4</span>
+              <span class="step-label">Generate</span>
+            </button>
+          </div>
+
+          <!-- 3-Column 16:9 Studio Grid -->
+          <div class="studio-grid">
+            <!-- Left Column: Voice Selection + Production Presets -->
+            <div class="studio-col-left">
+              <section class="card" aria-labelledby="chooseVoiceHeading">
+                <div class="card-head">
+                  <h2 id="chooseVoiceHeading">Choose a Voice</h2>
+                  <button type="button" class="link-btn" id="browseAllVoicesBtn">Browse All</button>
+                </div>
+
+                <!-- Selected Voice Card -->
+                <div class="selected-voice-card" id="selectedVoiceCard">
+                  <div class="sv-top">
+                    <img id="selectedVoiceAvatar" src="assets/abeo.jpg" alt="Selected Voice" class="sv-avatar" />
+                    <div class="sv-info">
+                      <div class="sv-name-row">
+                        <strong id="selectedVoiceName">Abeo</strong>
+                        <span class="selected-badge">Selected</span>
+                      </div>
+                      <div class="sv-meta" id="selectedVoiceRegion">Nigerian English</div>
+                      <div class="sv-style" id="selectedVoiceStyle">Warm • Natural</div>
+                    </div>
+                  </div>
+                  <div class="sv-actions">
+                    <button type="button" class="btn-secondary btn-sm" id="previewSelectedBtn">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                      Preview Voice
+                    </button>
+                    <button type="button" class="icon-btn-sm" id="favSelectedBtn" title="Favorite voice" aria-label="Favorite selected voice">♡</button>
+                  </div>
+                </div>
+
+                <!-- Carousel Indicators -->
+                <div class="voice-carousel-bar">
+                  <button type="button" class="carousel-arrow" id="prevVoiceBtn" aria-label="Previous voice">‹</button>
+                  <div class="carousel-dots" id="voiceCarouselDots"></div>
+                  <button type="button" class="carousel-arrow" id="nextVoiceBtn" aria-label="Next voice">›</button>
+                </div>
+
+                <!-- Clean Dropdown Filters -->
+                <div class="filter-stack">
+                  <div class="filter-field">
+                    <label for="studioAccentFilter">Accent</label>
+                    <select id="studioAccentFilter" class="studio-select"></select>
+                  </div>
+                  <div class="filter-row-2">
+                    <div class="filter-field">
+                      <label for="studioGenderFilter">Gender</label>
+                      <select id="studioGenderFilter" class="studio-select">
+                        <option value="all">All</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                      </select>
+                    </div>
+                    <div class="filter-field">
+                      <label for="studioStyleFilter">Style</label>
+                      <select id="studioStyleFilter" class="studio-select"></select>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 7. Production Presets -->
+              <section class="card" aria-labelledby="presetsHeading">
+                <div class="card-head">
+                  <h2 id="presetsHeading">Production Presets</h2>
+                  <button type="button" class="link-btn" id="seeAllPresetsBtn">See all</button>
+                </div>
+                <div class="preset-grid" id="presetGrid">
+                  <button type="button" class="preset-card" data-preset="doc">
+                    <strong>Documentary</strong>
+                    <span>0.94x • Measured</span>
+                  </button>
+                  <button type="button" class="preset-card" data-preset="launch">
+                    <strong>Commercial</strong>
+                    <span>1.06x • Crisp</span>
+                  </button>
+                  <button type="button" class="preset-card" data-preset="podcast">
+                    <strong>Podcast</strong>
+                    <span>1.00x • Conversational</span>
+                  </button>
+                  <button type="button" class="preset-card" data-preset="story">
+                    <strong>Storytelling</strong>
+                    <span>0.92x • Warm</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <!-- Center Column: Spacious Central Script Editor -->
+            <section class="editor-card" aria-label="Script editor">
+              <div class="editor-header">
+                <div class="project-title-wrap">
+                  <input type="text" id="projectTitleInput" class="project-title-input" value="Untitled Voiceover" aria-label="Project title" />
+                  <button type="button" class="icon-btn-sm" id="newProjectBtn" title="New Project" aria-label="New Project">+</button>
+                </div>
+                <div class="editor-stats">
+                  <span id="editorStatsText">0 words • ~0 sec</span>
+                  <button type="button" class="link-btn" id="openVersionsBtn">Version History</button>
+                </div>
+              </div>
+
+              <!-- Formatting & Mode Toolbar -->
+              <div class="editor-toolbar">
+                <div class="toolbar-group">
+                  <button type="button" class="tb-btn" id="undoBtn" title="Undo" aria-label="Undo">↶</button>
+                  <button type="button" class="tb-btn" id="redoBtn" title="Redo" aria-label="Redo">↷</button>
+                  <span class="tb-sep"></span>
+                  <button type="button" class="tb-btn" data-cmd="bold" title="Bold" aria-label="Bold"><strong>B</strong></button>
+                  <button type="button" class="tb-btn" data-cmd="italic" title="Italic" aria-label="Italic"><em>I</em></button>
+                  <button type="button" class="tb-btn" data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button>
+                  <button type="button" class="tb-btn" data-cmd="insertUnorderedList" title="Bullet list" aria-label="Bullet list">• List</button>
+                  <button type="button" class="tb-btn" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list">1. List</button>
+                  <span class="tb-sep"></span>
+                  <button type="button" class="tb-btn" id="pauseShortBtn">+ Short Pause</button>
+                  <button type="button" class="tb-btn" id="pauseLongBtn">+ Long Pause</button>
+                </div>
+                <div class="toolbar-group">
+                  <div class="mode-switch" role="tablist" aria-label="Script mode">
+                    <button type="button" class="mode-btn active" data-editor-mode="simple" role="tab" aria-selected="true">Simple Script</button>
+                    <button type="button" class="mode-btn" data-editor-mode="scenes" role="tab" aria-selected="false">Scene Blocks</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Simple Script Canvas -->
+              <div id="simpleEditorWrap" class="writing-wrap">
+                <div
+                  id="scriptEditor"
+                  class="writing-canvas"
+                  contenteditable="true"
+                  role="textbox"
+                  aria-multiline="true"
+                  aria-label="Voiceover script writing area"
+                  data-placeholder="For centuries, storytellers carried history through voice alone."
+                ></div>
+              </div>
+
+              <!-- Scene Blocks Mode -->
+              <div id="sceneEditorWrap" class="scene-wrap hidden">
+                <div id="sceneList" class="scene-list"></div>
+                <button type="button" class="btn-secondary" id="addSceneBtn">+ Add Scene Block</button>
+              </div>
+
+              <!-- Generation Feedback Banner -->
+              <div class="gen-status-bar hidden" id="generationBanner" role="status" aria-live="polite">
+                <div class="gen-status-left">
+                  <div class="gen-spinner" aria-hidden="true"></div>
+                  <div>
+                    <strong id="genStageLabel">Generating voiceover…</strong>
+                    <div class="muted-small" id="genSubLabel">Preparing script and rendering studio audio</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-secondary btn-sm" id="cancelGenBtn">Cancel</button>
+              </div>
+
+              <!-- Subtle AI Writing Tools Bar -->
+              <div class="ai-assistant-bar">
+                <span class="ai-label">AI Paragraph Editor <small class="muted-small">(select text or place cursor in a paragraph — preserves the rest)</small></span>
+                <div class="ai-actions">
+                  <button type="button" class="ai-btn" data-ai-action="rewrite">Rewrite</button>
+                  <button type="button" class="ai-btn" data-ai-action="improve">Improve</button>
+                  <button type="button" class="ai-btn" data-ai-action="expand">Expand</button>
+                  <button type="button" class="ai-btn" data-ai-action="shorten">Shorten</button>
+                  <button type="button" class="ai-btn" data-ai-action="simplify">Simplify</button>
+                  <button type="button" class="ai-btn" data-ai-action="conversational">Conversational</button>
+                  <button type="button" class="ai-btn" data-ai-action="emotion">Emotional</button>
+                  <button type="button" class="ai-btn" data-ai-action="cinematic">Cinematic</button>
+                  <button type="button" class="ai-btn" data-ai-action="hook">Improve Hook</button>
+                  <button type="button" class="ai-btn" data-ai-action="transitions">Transitions</button>
+                  <button type="button" class="ai-btn" data-ai-action="alternatives">Alternatives</button>
+                  <span class="tb-sep"></span>
+                  <button type="button" class="ai-btn" id="newScriptBtn">New Script</button>
+                  <button type="button" class="ai-btn" id="loadSampleBtn">Sample Script</button>
+                  <button type="button" class="ai-btn" id="splitScenesBtn">Split Scenes</button>
+                  <button type="button" class="ai-btn" id="previewSectionBtn">Preview Selection</button>
+                  <button type="button" class="ai-btn" id="exportTxtBtn">Export .txt</button>
+                  <button type="button" class="ai-btn" id="exportSrtBtn">Export .srt</button>
+                </div>
+              </div>
+              <div id="aiAlternativesBox" class="card hidden" style="margin:0 20px 16px;padding:12px;">
+                <div class="card-head" style="margin-bottom:8px;">
+                  <h2>Alternative Versions</h2>
+                  <button type="button" class="link-btn" id="closeAlternativesBtn">Dismiss</button>
+                </div>
+                <div id="aiAlternativesList" class="dash-list"></div>
+              </div>
+            </section>
+
+            <!-- Right Column: Voice Delivery, Smart Duration & Pronunciation -->
+            <div class="studio-col-right">
+              <section class="card" aria-labelledby="smartDurationHeading">
+                <div class="card-head">
+                  <h2 id="smartDurationHeading">Smart Duration</h2>
+                  <span class="status-badge" id="durationDiffBadge">On target</span>
+                </div>
+                <div class="delivery-controls">
+                  <div class="filter-row-2">
+                    <div class="filter-field">
+                      <label for="wpmPresetSelect">Pace Preset</label>
+                      <select id="wpmPresetSelect" class="studio-select">
+                        <option value="110">Slow (110 WPM)</option>
+                        <option value="135">Conversational (135)</option>
+                        <option value="150" selected>Moderate (150 WPM)</option>
+                        <option value="165">Energetic (165 WPM)</option>
+                        <option value="180">Fast (180 WPM)</option>
+                      </select>
+                    </div>
+                    <div class="filter-field">
+                      <label for="customWpmInput">Custom WPM</label>
+                      <input type="number" id="customWpmInput" class="studio-input" min="70" max="260" value="150" />
+                    </div>
+                  </div>
+                  <div class="filter-row-2">
+                    <div class="filter-field">
+                      <label for="targetDurationInput">Target (sec)</label>
+                      <input type="number" id="targetDurationInput" class="studio-input" min="10" max="3600" value="60" />
+                    </div>
+                    <div class="filter-field">
+                      <label for="pauseAllowanceInput">Pause Buffer (%)</label>
+                      <input type="number" id="pauseAllowanceInput" class="studio-input" min="0" max="40" value="8" />
+                    </div>
+                  </div>
+                  <div class="smart-duration-summary" id="smartDurationSummary">
+                    <div><small>Words</small><strong id="sdWords">0</strong></div>
+                    <div><small>Est. Time</small><strong id="sdEstimated">0:00</strong></div>
+                    <div><small>Delta</small><strong id="sdDelta">0s</strong></div>
+                  </div>
+                  <div class="muted-small" id="sdSuggestion">Write or generate a script to see pacing guidance.</div>
+                </div>
+              </section>
+
+              <section class="card" aria-labelledby="deliveryHeading">
+                <div class="card-head">
+                  <h2 id="deliveryHeading">Voice Delivery</h2>
+                </div>
+
+                <div class="delivery-controls">
+                  <div class="control-block">
+                    <div class="control-row">
+                      <label for="rateSlider">Speed</label>
+                      <span class="control-val" id="rateValue">1.0x</span>
+                    </div>
+                    <input type="range" id="rateSlider" min="0.6" max="1.6" step="0.05" value="1.0" />
+                    <div class="range-hints"><span>Slow</span><span>Fast</span></div>
+                  </div>
+
+                  <div class="control-block">
+                    <div class="control-row">
+                      <label for="pitchSlider">Pitch</label>
+                      <span class="control-val" id="pitchValue">Neutral</span>
+                    </div>
+                    <input type="range" id="pitchSlider" min="0.6" max="1.4" step="0.05" value="1.0" />
+                    <div class="range-hints"><span>Lower</span><span>Higher</span></div>
+                  </div>
+
+                  <div class="control-block">
+                    <div class="control-row">
+                      <label for="volumeSlider">Volume</label>
+                      <span class="control-val" id="volumeValue">100%</span>
+                    </div>
+                    <input type="range" id="volumeSlider" min="0.1" max="1.0" step="0.05" value="1.0" />
+                  </div>
+                </div>
+
+                <details class="advanced-details">
+                  <summary>Advanced Controls</summary>
+                  <div class="advanced-body">
+                    <button type="button" class="btn-secondary btn-sm btn-full" id="resetSettingsBtn">Reset to Voice Defaults</button>
+                    <p class="muted-small">Only parameters supported by your active voice engine are shown.</p>
+                  </div>
+                </details>
+              </section>
+
+              <!-- 10. Compact Pronunciation Section -->
+              <section class="card" aria-labelledby="pronounceHeading">
+                <div class="card-head">
+                  <h2 id="pronounceHeading">Pronunciation</h2>
+                </div>
+                <p class="muted-small">Manage custom pronunciations</p>
+                <div class="example-rule">BerryLab → Berry Lab</div>
+                <button type="button" class="btn-secondary btn-full" id="openDictionaryBtn">Open Dictionary (<span id="ruleCountBadge">0</span>)</button>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: VOICE LIBRARY -->
+        <section class="view" id="view-voices">
+          <div class="card library-preview-card">
+            <div class="library-preview-input">
+              <label for="libraryPreviewInput">Audition voices with a custom line</label>
+              <input type="text" id="libraryPreviewInput" class="studio-input" value="From Accra to Lagos and London, authentic voices turn every story into an experience." />
+            </div>
+            <div class="library-preview-actions">
+              <button type="button" class="btn-secondary" id="playCustomPreviewBtn">Preview Selected</button>
+              <button type="button" class="btn-emerald" id="usePreviewVoiceBtn">Use in Studio</button>
+            </div>
+          </div>
+
+          <!-- Compare Tray -->
+          <div class="card compare-card hidden" id="compareTray">
+            <div class="card-head">
+              <h2>Compare Voices (<span id="compareCount">0</span>/3)</h2>
+              <button type="button" class="link-btn" id="clearCompareBtn">Clear</button>
+            </div>
+            <div class="compare-grid" id="compareGrid"></div>
+          </div>
+
+          <div class="library-filters-bar">
+            <input type="search" id="voiceSearch" class="studio-input library-search" placeholder="Search by name, country, accent, or style..." aria-label="Search voice library" />
+            <div class="filter-chips" id="voiceFilters">
+              <button type="button" class="chip active" data-filter="all">All</button>
+              <button type="button" class="chip" data-filter="African">African Voices</button>
+              <button type="button" class="chip" data-filter="Nigerian English">Nigerian Voices</button>
+              <button type="button" class="chip" data-filter="Kenyan English">Kenyan Voices</button>
+              <button type="button" class="chip" data-filter="South African English">South African</button>
+              <button type="button" class="chip" data-filter="Storytelling">Storytelling</button>
+              <button type="button" class="chip" data-filter="Narration">Professional</button>
+              <button type="button" class="chip" data-filter="Conversational">Warm &amp; Friendly</button>
+              <button type="button" class="chip" data-filter="Documentary">Cinematic</button>
+              <button type="button" class="chip" data-filter="Male">Male</button>
+              <button type="button" class="chip" data-filter="Female">Female</button>
+              <button type="button" class="chip" data-filter="Favorites">Favorites</button>
+            </div>
+          </div>
+
+          <div class="voice-grid" id="voiceGrid"></div>
+        </section>
+
+        <!-- VIEW: AI SCRIPT GENERATOR -->
+        <section class="view" id="view-generator">
+          <div class="two-col-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>AI Script Generator</h2>
+                <span class="muted-small">Free-first LLM</span>
+              </div>
+              <div class="delivery-controls">
+                <div class="filter-field">
+                  <label for="genTopicInput">Topic or Idea *</label>
+                  <textarea id="genTopicInput" class="studio-input" rows="3" placeholder="e.g. How Ghana's Black Stars built their 2010 World Cup midfield..." style="resize:vertical;"></textarea>
+                </div>
+                <div class="filter-row-2">
+                  <div class="filter-field">
+                    <label for="genCategorySelect">Content Category</label>
+                    <select id="genCategorySelect" class="studio-select">
+                      <option value="Football documentary">Football Documentary</option>
+                      <option value="Football tactical analysis">Football Tactical Analysis</option>
+                      <option value="Football news">Football News</option>
+                      <option value="Entertainment news">Entertainment News</option>
+                      <option value="Celebrity documentary">Celebrity Documentary</option>
+                      <option value="Ghanaian trending story">Ghanaian Trending Story</option>
+                      <option value="YouTube explainer">YouTube Explainer</option>
+                      <option value="Cinematic storytelling">Cinematic Storytelling</option>
+                      <option value="Educational content">Educational Content</option>
+                      <option value="Custom project">Custom Project</option>
+                    </select>
+                  </div>
+                  <div class="filter-field">
+                    <label for="genPlatformSelect">Video Platform</label>
+                    <select id="genPlatformSelect" class="studio-select">
+                      <option value="YouTube (16:9)">YouTube (16:9)</option>
+                      <option value="YouTube Shorts / TikTok / Reels">Shorts / TikTok / Reels</option>
+                      <option value="Podcast / Audio">Podcast / Audio</option>
+                      <option value="Documentary / Film">Documentary / Film</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="filter-row-2">
+                  <div class="filter-field">
+                    <label for="genDurationInput">Target Duration (sec)</label>
+                    <input type="number" id="genDurationInput" class="studio-input" min="15" max="1800" value="90" />
+                  </div>
+                  <div class="filter-field">
+                    <label for="genToneSelect">Emotional Tone</label>
+                    <select id="genToneSelect" class="studio-select">
+                      <option value="Cinematic & authoritative">Cinematic &amp; Authoritative</option>
+                      <option value="Conversational & engaging">Conversational &amp; Engaging</option>
+                      <option value="Energetic & fast-paced">Energetic &amp; Fast-Paced</option>
+                      <option value="Calm & reflective">Calm &amp; Reflective</option>
+                      <option value="Investigative & urgent">Investigative &amp; Urgent</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="filter-row-2">
+                  <div class="filter-field">
+                    <label for="genAudienceInput">Target Audience</label>
+                    <input type="text" id="genAudienceInput" class="studio-input" placeholder="e.g. Global football fans" />
+                  </div>
+                  <div class="filter-field">
+                    <label for="genAccentInput">Accent / Language Direction</label>
+                    <input type="text" id="genAccentInput" class="studio-input" value="Ghanaian-English / Natural Spoken" />
+                  </div>
+                </div>
+                <div class="filter-field">
+                  <label for="genRefInput">Reference Material / Facts (optional)</label>
+                  <textarea id="genRefInput" class="studio-input" rows="2" placeholder="Paste key facts, dates, or notes to ground the script..." style="resize:vertical;"></textarea>
+                </div>
+                <div class="filter-field">
+                  <label for="genExtraInput">Additional Instructions (optional)</label>
+                  <input type="text" id="genExtraInput" class="studio-input" placeholder="e.g. Include a 3-second cold open, no cheesy CTA" />
+                </div>
+                <button type="button" class="btn-emerald" id="runScriptGenBtn">Generate Full Script</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Generated Draft Preview</h2>
+                <button type="button" class="btn-secondary btn-sm" id="sendGenToStudioBtn" disabled>Send to Script Studio →</button>
+              </div>
+              <div class="muted-small" id="genScriptMeta" style="margin-bottom:10px;">Configure your topic and click Generate Full Script.</div>
+              <textarea id="genScriptOutput" class="studio-input" rows="20" placeholder="Your generated script will appear here..." style="resize:vertical;line-height:1.65;"></textarea>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW: SCRIPT DOCTOR -->
+        <section class="view" id="view-doctor">
+          <div class="dash-hero">
+            <div>
+              <h2 class="dash-hero-title">Script Doctor</h2>
+              <p class="dash-hero-sub">10-point editorial audit of your active script with specific issues and actionable fixes.</p>
+            </div>
+            <div class="dash-hero-actions">
+              <button type="button" class="btn-secondary" id="doctorLoadActiveBtn">Refresh Active Script</button>
+              <button type="button" class="btn-emerald" id="runScriptDoctorBtn">Analyze Script</button>
+            </div>
+          </div>
+          <div id="doctorOverallCard" class="card hidden" style="margin-bottom:16px;">
+            <div class="card-head">
+              <h2>Overall Editorial Score</h2>
+              <strong id="doctorOverallScore" style="font-size:22px;color:var(--accent);">—/100</strong>
+            </div>
+            <p id="doctorOverallSummary" class="muted-small"></p>
+          </div>
+          <div class="projects-grid" id="doctorCategoriesGrid">
+            <div class="empty-state" style="grid-column:1/-1;">
+              <strong>Ready to diagnose your script</strong>
+              Click <em>Analyze Script</em> to evaluate hook, structure, clarity, spoken rhythm, repetition, transitions, and retention.
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: FACT CHECKER -->
+        <section class="view" id="view-factcheck">
+          <div class="dash-hero">
+            <div>
+              <h2 class="dash-hero-title">Fact Checker</h2>
+              <p class="dash-hero-sub">Extract factual claims, dates, names, and statistics—verified against real sources without invented citations.</p>
+            </div>
+            <div class="dash-hero-actions">
+              <button type="button" class="btn-emerald" id="runFactCheckBtn">Extract &amp; Check Claims</button>
+            </div>
+          </div>
+          <div class="two-col-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Detected Claims &amp; Verification</h2>
+                <span class="muted-small" id="factCountLabel">0 claims</span>
+              </div>
+              <div class="dash-list" id="factClaimsList">
+                <div class="empty-state"><strong>No claims analyzed yet</strong>Click <em>Extract &amp; Check Claims</em> to audit your active script.</div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head">
+                <h2>Live Source Lookup (Wikipedia)</h2>
+                <span class="muted-small">Real public sources</span>
+              </div>
+              <div class="projects-toolbar" style="margin-bottom:12px;">
+                <input type="search" id="wikiSearchInput" class="studio-input" placeholder="Search person, match, date, or topic..." />
+                <button type="button" class="btn-secondary" id="wikiSearchBtn">Search</button>
+              </div>
+              <div class="dash-list" id="wikiResultsList">
+                <div class="empty-state"><strong>Search a topic</strong>Verify dates, names, and stats with real Wikipedia links.</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW: PRONUNCIATION LIBRARY -->
+        <section class="view" id="view-pronunciation">
+          <div class="two-col-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Add Pronunciation Rule</h2>
+                <span class="muted-small">Ghanaian names, footballers &amp; brands</span>
+              </div>
+              <div class="delivery-controls">
+                <div class="filter-row-2">
+                  <div class="filter-field">
+                    <label for="pronWordInput">Original Word / Name</label>
+                    <input type="text" id="pronWordInput" class="studio-input" placeholder="e.g. Kudus, Asamoah, Accra" />
+                  </div>
+                  <div class="filter-field">
+                    <label for="pronPhoneticInput">Phonetic Spelling</label>
+                    <input type="text" id="pronPhoneticInput" class="studio-input" placeholder="e.g. Koo-doos, Ah-sah-mwah" />
+                  </div>
+                </div>
+                <div class="filter-field">
+                  <label for="pronNotesInput">Pronunciation Notes (optional)</label>
+                  <input type="text" id="pronNotesInput" class="studio-input" placeholder="e.g. Stress on first syllable" />
+                </div>
+                <div class="filter-row-2">
+                  <div class="filter-field">
+                    <label for="pronScopeInput">Scope</label>
+                    <select id="pronScopeInput" class="studio-select">
+                      <option value="global">Reusable (All Projects)</option>
+                      <option value="project">This Project Only</option>
+                    </select>
+                  </div>
+                  <div class="filter-field" style="justify-content:flex-end;">
+                    <button type="button" class="btn-emerald" id="pronAddBtn">Save Pronunciation</button>
+                  </div>
+                </div>
+                <div class="sv-actions">
+                  <button type="button" class="btn-secondary btn-sm" id="pronLoadGhanaPresetsBtn">+ Load Ghanaian Football &amp; Name Presets</button>
+                </div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-head">
+                <h2>Saved Pronunciation Dictionary</h2>
+                <input type="search" id="pronSearchInput" class="studio-input" style="max-width:200px;padding:6px 10px;" placeholder="Filter entries..." />
+              </div>
+              <div class="dash-list" id="pronLibraryList"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW: VOICE STUDIO (PARAGRAPH-LEVEL & MULTI-SPEAKER) -->
+        <section class="view" id="view-voicestudio">
+          <div class="dash-hero">
+            <div>
+              <h2 class="dash-hero-title">Voice Studio</h2>
+              <p class="dash-hero-sub">Assign voices per paragraph, generate section by section, regenerate only what needs fixing, and assemble full narration.</p>
+            </div>
+            <div class="dash-hero-actions">
+              <button type="button" class="btn-secondary" id="vsSyncScriptBtn">Sync from Script</button>
+              <button type="button" class="btn-secondary" id="vsAssembleWavBtn">Assemble Full WAV</button>
+              <button type="button" class="btn-emerald" id="vsGenerateAllBtn">Generate All Missing</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-head">
+              <h2>Provider &amp; Delivery Direction</h2>
+              <span class="status-badge" id="vsProviderBadge">Edge TTS (Free)</span>
+            </div>
+            <div class="projects-filters" style="margin-bottom:10px;">
+              <select id="vsCategorySelect" class="studio-select" style="max-width:220px;" aria-label="Voice category">
+                <option value="Documentary">Documentary</option>
+                <option value="Conversational">Conversational</option>
+                <option value="Cinematic">Cinematic</option>
+                <option value="Energetic">Energetic</option>
+                <option value="Calm">Calm</option>
+                <option value="Emotional">Emotional</option>
+                <option value="Professional narration">Professional narration</option>
+              </select>
+              <select id="vsDefaultVoiceSelect" class="studio-select" style="max-width:260px;" aria-label="Default speaker"></select>
+              <label class="muted-small" style="display:flex;align-items:center;gap:6px;">
+                Speed
+                <input type="range" id="vsRateSlider" min="0.7" max="1.4" step="0.05" value="1.0" style="width:90px;" />
+                <span id="vsRateVal">1.0x</span>
+              </label>
+              <label class="muted-small" style="display:flex;align-items:center;gap:6px;">
+                Volume
+                <input type="range" id="vsVolumeSlider" min="0" max="1" step="0.05" value="1.0" style="width:80px;" />
+              </label>
+            </div>
+            <p class="muted-small" id="vsHonestNote">
+              Ghanaian-English direction: Microsoft Edge TTS provides free West African (Nigerian English: Abeo, Ezinne) and African English voices; native Ghanaian neural voices are not offered by Edge TTS and are never faked.
+            </p>
+          </div>
+
+          <div class="dash-list" id="vsParagraphList">
+            <div class="empty-state">
+              <strong>No paragraphs synced yet</strong>
+              Click <em>Sync from Script</em> to break your active script into narratable sections.
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: SCENE BREAKDOWN STUDIO -->
+        <section class="view" id="view-scenes">
+          <div class="dash-hero">
+            <div>
+              <h2 class="dash-hero-title">Scene Breakdown Studio</h2>
+              <p class="dash-hero-sub">Turn your script into a 10-field visual production plan with consistent characters, locations, image/video prompts, camera, lighting, SFX, and transitions.</p>
+            </div>
+            <div class="dash-hero-actions">
+              <button type="button" class="btn-secondary" id="sbAddSceneBtn">+ Add Scene</button>
+              <button type="button" class="btn-secondary" id="sbExportCsvBtn">Export CSV</button>
+              <button type="button" class="btn-emerald" id="sbGenerateBtn">Generate Scenes from Script</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-head">
+              <h2>Visual Consistency Bible</h2>
+              <span class="muted-small">Maintained across all scenes</span>
+            </div>
+            <div class="filter-row-2">
+              <div class="filter-field">
+                <label for="sbStyleBibleInput">Visual Style &amp; Color Palette</label>
+                <input type="text" id="sbStyleBibleInput" class="studio-input" placeholder="e.g. Photorealistic 35mm sports documentary, warm floodlights, high contrast" />
+              </div>
+              <div class="filter-field">
+                <label for="sbCharactersBibleInput">Consistent Characters &amp; Locations</label>
+                <input type="text" id="sbCharactersBibleInput" class="studio-input" placeholder="e.g. Asamoah Gyan in white Ghana #3 jersey, Soccer City Johannesburg stadium" />
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-list" id="sbScenesList">
+            <div class="empty-state">
+              <strong>No scenes created yet</strong>
+              Click <em>Generate Scenes from Script</em> or <em>+ Add Scene</em> to build your storyboard.
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: EXPORT CENTRE -->
+        <section class="view" id="view-exports">
+          <div class="dash-hero">
+            <div>
+              <h2 class="dash-hero-title">Export Centre</h2>
+              <p class="dash-hero-sub">Export scripts, subtitles, storyboards, audio, or a complete production package—100% locally with zero API fees.</p>
+            </div>
+            <div class="dash-hero-actions">
+              <button type="button" class="btn-emerald" id="expPackageZipBtn">Download Complete Package (.zip)</button>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Select Package Components</h2>
+                <span class="muted-small" id="expActiveProjectLabel">Active Project</span>
+              </div>
+              <div class="delivery-controls">
+                <label class="dash-list-row" style="cursor:pointer;">
+                  <div><strong>Script Document</strong><small>Plain text, Word (.docx), and PDF</small></div>
+                  <input type="checkbox" id="expIncScript" checked />
+                </label>
+                <label class="dash-list-row" style="cursor:pointer;">
+                  <div><strong>SRT Subtitles</strong><small>Timed captions based on WPM pacing</small></div>
+                  <input type="checkbox" id="expIncSrt" checked />
+                </label>
+                <label class="dash-list-row" style="cursor:pointer;">
+                  <div><strong>Scene Breakdown (CSV)</strong><small>10-field visual production plan</small></div>
+                  <input type="checkbox" id="expIncScenes" checked />
+                </label>
+                <label class="dash-list-row" style="cursor:pointer;">
+                  <div><strong>Pronunciation &amp; Metadata (JSON)</strong><small>Project state and phonetic rules</small></div>
+                  <input type="checkbox" id="expIncMeta" checked />
+                </label>
+                <label class="dash-list-row" style="cursor:pointer;">
+                  <div><strong>Latest Generated Audio</strong><small>Assembled WAV or latest clip (if available)</small></div>
+                  <input type="checkbox" id="expIncAudio" checked />
+                </label>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Individual Format Exports</h2>
+                <span class="muted-small">Instant local download</span>
+              </div>
+              <div class="template-grid">
+                <button type="button" class="template-card" id="expTxtBtn">
+                  <strong>Plain Text (.txt)</strong>
+                  <span>Clean spoken script</span>
+                </button>
+                <button type="button" class="template-card" id="expDocxBtn">
+                  <strong>Word Document (.docx)</strong>
+                  <span>Formatted script &amp; scenes</span>
+                </button>
+                <button type="button" class="template-card" id="expPdfBtn">
+                  <strong>Production PDF (.pdf)</strong>
+                  <span>Print-ready script sheet</span>
+                </button>
+                <button type="button" class="template-card" id="expSrtBtn">
+                  <strong>Subtitles (.srt)</strong>
+                  <span>Valid SRT timestamps</span>
+                </button>
+                <button type="button" class="template-card" id="expCsvBtn">
+                  <strong>Storyboard (.csv)</strong>
+                  <span>10-field scene breakdown</span>
+                </button>
+                <button type="button" class="template-card" id="expAudioBtn">
+                  <strong>Narration Audio (.wav/.mp3)</strong>
+                  <span>Latest generated audio</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PROJECTS & HISTORY -->
+        <section class="view" id="view-history">
+          <div class="projects-toolbar">
+            <input type="search" id="projectSearchInput" class="studio-input" placeholder="Search projects and generated audio..." aria-label="Search projects" />
+            <select id="projectSortSelect" class="studio-select" style="max-width:190px;" aria-label="Sort projects">
+              <option value="recent">Sort: Most Recent</option>
+              <option value="name">Sort: Name (A–Z)</option>
+            </select>
+            <button type="button" class="btn-emerald" id="createProjectBtn">+ New Project</button>
+          </div>
+
+          <div class="two-col-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Projects</h2>
+                <span class="muted-small">Editable scripts &amp; settings</span>
+              </div>
+              <div class="stack-list" id="projectList"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Generated Audio</h2>
+                <button type="button" class="link-btn" id="clearHistoryBtn">Clear Audio</button>
+              </div>
+              <div class="stack-list" id="historyList"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SOUND EFFECTS -->
+        <section class="view" id="view-sfx">
+          <div class="card sfx-toolbar">
+            <input type="search" id="sfxSearchInput" class="studio-input" style="max-width:320px;" placeholder="Search sound effects..." aria-label="Search sound effects" />
+            <div class="filter-chips" id="sfxFilters">
+              <button type="button" class="chip active" data-sfx-cat="all">All</button>
+              <button type="button" class="chip" data-sfx-cat="Intro">Intro</button>
+              <button type="button" class="chip" data-sfx-cat="Transition">Transition</button>
+              <button type="button" class="chip" data-sfx-cat="Background ambience">Ambience</button>
+              <button type="button" class="chip" data-sfx-cat="Outro">Outro</button>
+            </div>
+          </div>
+          <div class="sfx-grid" id="sfxGrid"></div>
+        </section>
+
+        <!-- VIEW 5: SETTINGS & API KEYS -->
+        <section class="view" id="view-settings">
+          <section class="card" id="appApiKeysCard" style="margin-bottom:16px;">
+            <div class="card-head">
+              <div>
+                <h2>BerryLab App API Keys</h2>
+                <p class="muted-small">Create your own app API keys to connect external apps or scripts to BerryLab AI models—no third-party keys required.</p>
+              </div>
+              <span class="status-badge status-completed" id="studioEnginesBadge">Built-in AI Ready</span>
+            </div>
+            <div class="projects-toolbar" style="margin-bottom:12px;">
+              <input type="text" id="newAppKeyNameInput" class="studio-input" style="max-width:280px;" placeholder="Key label (e.g. My Mobile App)" />
+              <button type="button" class="btn-emerald" id="createAppKeyBtn">+ Create App API Key</button>
+            </div>
+            <div id="newAppKeyReveal" class="dash-list-row hidden" style="margin-bottom:12px;border-color:var(--accent);">
+              <div>
+                <strong>Copy your new API key now (shown once):</strong>
+                <small id="newAppKeyValue" style="display:block;color:var(--text);font-family:monospace;word-break:break-all;margin-top:4px;"></small>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" id="copyNewAppKeyBtn">Copy Key</button>
+            </div>
+            <div class="dash-list" id="appKeysList">
+              <div class="empty-state"><strong>Sign in to create App API keys</strong>Your generated <code>blv_...</code> keys let you call <code>/api/v1/tts</code>, <code>/api/v1/ai/text</code>, and <code>/api/v1/generate-image</code>.</div>
+            </div>
+          </section>
+
+          <div class="settings-grid hidden" id="providerCardsGrid">
+            <section class="card provider-card">
+              <div class="card-head">
+                <div>
+                  <h2>Studio Neural Engine</h2>
+                  <p class="muted-small">Built-in natural voices (no API key required)</p>
+                </div>
+                <span class="status-pill" id="msedgeStatusPill">Checking…</span>
+              </div>
+              <p class="muted-small" id="msedgeStatusDetail">Provides UK, US, and regional English voices through the local studio server.</p>
+              <div class="provider-actions">
+                <button type="button" class="btn-secondary btn-sm" data-test-provider="msedge">Test Connection</button>
+              </div>
+            </section>
+
+            <section class="card provider-card">
+              <div class="card-head">
+                <div>
+                  <h2>YarnGPT (West African Voices)</h2>
+                  <p class="muted-small">Authentic Nigerian &amp; West African voices</p>
+                </div>
+                <span class="status-pill" id="yarnStatusPill">Not configured</span>
+              </div>
+              <label class="field-label" for="yarnApiKey">API Key (stored securely on server)</label>
+              <input type="password" id="yarnApiKey" class="studio-input" placeholder="Paste YarnGPT API key" />
+              <div class="provider-actions">
+                <button type="button" class="btn-emerald btn-sm" data-save-provider="yarngpt">Save Key</button>
+                <button type="button" class="btn-secondary btn-sm" data-test-provider="yarngpt">Test Connection</button>
+                <button type="button" class="btn-secondary btn-sm" data-disconnect-provider="yarngpt">Disconnect</button>
+              </div>
+              <p class="muted-small" id="yarnTestMsg"></p>
+            </section>
+
+            <section class="card provider-card">
+              <div class="card-head">
+                <div>
+                  <h2>ElevenLabs Cloud</h2>
+                  <p class="muted-small">Optional premium multilingual cloud voices</p>
+                </div>
+                <span class="status-pill" id="elevenStatusPill">Not configured</span>
+              </div>
+              <label class="field-label" for="elevenApiKey">API Key (stored securely on server)</label>
+              <input type="password" id="elevenApiKey" class="studio-input" placeholder="Paste ElevenLabs API key" />
+              <div class="provider-actions">
+                <button type="button" class="btn-emerald btn-sm" data-save-provider="elevenlabs">Save Key</button>
+                <button type="button" class="btn-secondary btn-sm" data-test-provider="elevenlabs">Test Connection</button>
+                <button type="button" class="btn-secondary btn-sm" data-disconnect-provider="elevenlabs">Disconnect</button>
+              </div>
+              <p class="muted-small" id="elevenTestMsg"></p>
+            </section>
+
+            <section class="card provider-card">
+              <div class="card-head">
+                <div>
+                  <h2>Hugging Face (FLUX &amp; Stable Diffusion)</h2>
+                  <p class="muted-small">High-quality AI image models (free token at huggingface.co/settings/tokens)</p>
+                </div>
+                <span class="status-pill" id="hfStatusPill">Not configured</span>
+              </div>
+              <label class="field-label" for="hfApiKey">Access Token (stored securely on server)</label>
+              <input type="password" id="hfApiKey" class="studio-input" placeholder="Paste Hugging Face token (hf_...)" />
+              <div class="provider-actions">
+                <button type="button" class="btn-emerald btn-sm" data-save-provider="huggingface">Save Key</button>
+                <button type="button" class="btn-secondary btn-sm" data-test-provider="huggingface">Test Connection</button>
+                <button type="button" class="btn-secondary btn-sm" data-disconnect-provider="huggingface">Disconnect</button>
+              </div>
+              <p class="muted-small" id="hfTestMsg"></p>
+            </section>
+
+            <section class="card provider-card">
+              <div class="card-head">
+                <div>
+                  <h2>Google AI Studio (Nano Banana)</h2>
+                  <p class="muted-small">Gemini 2.5 Flash Image (get key at aistudio.google.com/apikey)</p>
+                </div>
+                <span class="status-pill" id="geminiStatusPill">Not configured</span>
+              </div>
+              <label class="field-label" for="geminiApiKey">API Key (stored securely on server)</label>
+              <input type="password" id="geminiApiKey" class="studio-input" placeholder="Paste Google AI Studio key (AIza...)" />
+              <div class="provider-actions">
+                <button type="button" class="btn-emerald btn-sm" data-save-provider="gemini">Save Key</button>
+                <button type="button" class="btn-secondary btn-sm" data-test-provider="gemini">Test Connection</button>
+                <button type="button" class="btn-secondary btn-sm" data-disconnect-provider="gemini">Disconnect</button>
+              </div>
+              <p class="muted-small" id="geminiTestMsg"></p>
+            </section>
+
+            <section class="card provider-card">
+              <div class="card-head">
+                <div>
+                  <h2>Cloudflare Workers AI (FLUX.1-schnell)</h2>
+                  <p class="muted-small">10,000 free AI Neurons/day (resets daily at 00:00 UTC)</p>
+                </div>
+                <span class="status-pill" id="cfStatusPill">Not configured</span>
+              </div>
+              <label class="field-label" for="cfAccountId">Cloudflare Account ID</label>
+              <input type="text" id="cfAccountId" class="studio-input" placeholder="Paste Cloudflare Account ID" />
+              <label class="field-label" for="cfApiKey">Workers AI API Token (stored securely on server)</label>
+              <input type="password" id="cfApiKey" class="studio-input" placeholder="Paste Cloudflare API Token" />
+              <div class="provider-actions">
+                <button type="button" class="btn-emerald btn-sm" data-save-provider="cloudflare">Save Key</button>
+                <button type="button" class="btn-secondary btn-sm" data-test-provider="cloudflare">Test Connection</button>
+                <button type="button" class="btn-secondary btn-sm" data-disconnect-provider="cloudflare">Disconnect</button>
+              </div>
+              <p class="muted-small" id="cfTestMsg"></p>
+            </section>
+
+            <section class="card provider-card">
+              <div class="card-head">
+                <div>
+                  <h2>Fallback Browser Engine</h2>
+                  <p class="muted-small">Used only when offline without cloud providers</p>
+                </div>
+              </div>
+              <label class="field-label" for="systemVoiceSelect">System Speech Voice</label>
+              <select id="systemVoiceSelect" class="studio-select"></select>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 6: TRANSCRIPTION MODE -->
+        <section class="view" id="view-transcribe">
+          <div class="two-col-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Live Microphone Dictation</h2>
+                <span class="status-pill" id="micStatusPill">Ready</span>
+              </div>
+              <p class="muted-small" style="margin-bottom:12px;">Speak directly into your microphone to transcribe your voiceover script in real time (no API key required).</p>
+              <div class="provider-actions">
+                <button type="button" class="btn-emerald" id="startMicBtn">Start Dictation</button>
+                <button type="button" class="btn-secondary" id="stopMicBtn" disabled>Stop</button>
+              </div>
+              <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;" />
+              <div class="card-head">
+                <h2>Transcribe Audio or Video File</h2>
+              </div>
+              <p class="muted-small" style="margin-bottom:10px;">Upload a video (MP4, MOV, WebM) or audio recording (MP3, WAV, M4A) — uses ElevenLabs Scribe when configured in Settings.</p>
+              <input type="file" id="transcribeFileInput" accept="audio/*,video/*" class="studio-input" style="margin-bottom:10px;" />
+              <button type="button" class="btn-secondary" id="runTranscribeFileBtn">Transcribe File</button>
+              <p class="muted-small" id="transcribeStatusMsg" style="margin-top:8px;"></p>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Transcript Output</h2>
+                <div class="row-actions">
+                  <button type="button" class="btn-secondary btn-sm" id="copyTranscriptBtn">Copy</button>
+                  <button type="button" class="btn-emerald btn-sm" id="sendTranscriptToStudioBtn">Send to Studio</button>
+                </div>
+              </div>
+              <textarea id="transcriptOutput" class="scene-textarea" style="min-height:260px;" placeholder="Your live dictation or uploaded audio transcript will appear here..."></textarea>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 7: TRANSLATION MODE -->
+        <section class="view" id="view-translate">
+          <div class="two-col-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Source Script</h2>
+                <button type="button" class="link-btn" id="pullStudioScriptBtn">Pull from Studio</button>
+              </div>
+              <textarea id="translateSourceInput" class="scene-textarea" style="min-height:200px;" placeholder="Enter text to translate into another language..."></textarea>
+              <div class="filter-row-2" style="margin-top:12px;">
+                <div class="filter-field">
+                  <label for="sourceLangSelect">From</label>
+                  <select id="sourceLangSelect" class="studio-select">
+                    <option value="en">English</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="sw">Swahili</option>
+                    <option value="yo">Yoruba</option>
+                    <option value="ig">Igbo</option>
+                    <option value="ha">Hausa</option>
+                    <option value="ar">Arabic</option>
+                  </select>
+                </div>
+                <div class="filter-field">
+                  <label for="targetLangSelect">To (with Voiceover)</label>
+                  <select id="targetLangSelect" class="studio-select">
+                    <option value="fr">French (Denise Neural)</option>
+                    <option value="es">Spanish (Elvira Neural)</option>
+                    <option value="pt">Portuguese (Francisca Neural)</option>
+                    <option value="sw">Swahili (Rafiki Neural)</option>
+                    <option value="yo">Yoruba</option>
+                    <option value="ig">Igbo</option>
+                    <option value="ha">Hausa</option>
+                    <option value="ar">Arabic (Zariyah Neural)</option>
+                    <option value="de">German (Katja Neural)</option>
+                    <option value="hi">Hindi (Swara Neural)</option>
+                    <option value="en">English</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top:12px;">
+                <button type="button" class="btn-emerald btn-full" id="runTranslateBtn">Translate Script</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Translated Script &amp; Dubbing</h2>
+                <div class="row-actions">
+                  <button type="button" class="btn-secondary btn-sm" id="copyTranslationBtn">Copy</button>
+                  <button type="button" class="btn-secondary btn-sm" id="sendTranslationToStudioBtn">Send to Studio</button>
+                </div>
+              </div>
+              <textarea id="translateOutput" class="scene-textarea" style="min-height:200px;" placeholder="Translated text will appear here..."></textarea>
+              <div class="provider-actions" style="margin-top:12px;">
+                <button type="button" class="btn-emerald" id="speakTranslationBtn">▶ Generate Translated Voiceover</button>
+              </div>
+              <p class="muted-small" id="translateStatusMsg" style="margin-top:8px;"></p>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 8: VOICE CLONING MODE -->
+        <section class="view" id="view-clone">
+          <div class="two-col-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Create Custom Voice Clone</h2>
+                <span class="status-pill" id="cloneProviderPill">Requires ElevenLabs Key</span>
+              </div>
+              <p class="muted-small" style="margin-bottom:12px;">Upload a clean 15–60 second voice recording (no background music) to create a custom voice profile via ElevenLabs Instant Voice Cloning.</p>
+              <div class="settings-field">
+                <label class="field-label" for="cloneNameInput">Voice Name</label>
+                <input type="text" id="cloneNameInput" class="studio-input" placeholder="e.g. Kwame Studio" />
+              </div>
+              <div class="settings-field">
+                <label class="field-label" for="cloneRegionInput">Accent / Region</label>
+                <input type="text" id="cloneRegionInput" class="studio-input" placeholder="e.g. Ghanaian English" />
+              </div>
+              <div class="settings-field">
+                <label class="field-label" for="cloneDescInput">Description</label>
+                <input type="text" id="cloneDescInput" class="studio-input" placeholder="Warm, clear documentary voice" />
+              </div>
+              <div class="settings-field">
+                <label class="field-label" for="cloneFileInput">Voice Sample Audio or Video (.mp3, .wav, .mp4, .mov)</label>
+                <input type="file" id="cloneFileInput" accept="audio/*,video/*" class="studio-input" />
+              </div>
+              <button type="button" class="btn-emerald btn-full" id="createCloneBtn">Clone Voice</button>
+              <p class="muted-small" id="cloneStatusMsg" style="margin-top:10px;"></p>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Your Cloned Voices</h2>
+              </div>
+              <div class="stack-list" id="clonedVoicesList"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 9: IMAGE GENERATION STUDIO -->
+        <section class="view" id="view-images">
+          <div class="two-col-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Generate AI Image</h2>
+                <button type="button" class="link-btn" id="promptFromScriptBtn">Use Studio Script</button>
+              </div>
+              <div class="settings-field">
+                <label class="field-label" for="imagePromptInput">Image Prompt</label>
+                <textarea id="imagePromptInput" class="scene-textarea" style="min-height:140px;" placeholder="Describe the cover art, podcast thumbnail, or documentary scene (e.g. Cinematic golden hour shot of Accra skyline, documentary film still)..."></textarea>
+              </div>
+              <div class="settings-field">
+                <label class="field-label" for="imageModelSelect">AI Image Model</label>
+                <select id="imageModelSelect" class="studio-select">
+                  <option value="flux">Pollinations Flux (Free · Fast)</option>
+                  <option value="flux-cf">FLUX.1-schnell (Cloudflare Workers AI · 10k Free Neurons/Day)</option>
+                  <option value="ai-horde">AI Horde (Free · Stable Diffusion)</option>
+                  <option value="nano-banana">Nano Banana (Google AI Studio · Requires Billing)</option>
+                  <option value="flux-hf">FLUX.1-schnell (Hugging Face · Requires Credits)</option>
+                  <option value="sdxl-hf">Stable Diffusion XL (Hugging Face · Requires Credits)</option>
+                </select>
+              </div>
+              <div class="settings-field">
+                <label class="field-label" for="imageAspectSelect">Aspect Ratio</label>
+                <select id="imageAspectSelect" class="studio-select">
+                  <option value="1024x1024">1:1 Square (Podcast / Cover Art)</option>
+                  <option value="1280x720">16:9 Landscape (YouTube / Documentary)</option>
+                  <option value="720x1280">9:16 Vertical (TikTok / Reels / Shorts)</option>
+                </select>
+              </div>
+              <button type="button" class="btn-emerald btn-full" id="generateImageBtn">Generate Image</button>
+              <p class="muted-small" id="imageStatusMsg" style="margin-top:10px;"></p>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Generated Artwork</h2>
+                <a class="btn-secondary btn-sm" id="downloadImageBtn" style="display:none; text-decoration:none;" download="berrylab-image.jpg">⬇ Download Image</a>
+              </div>
+              <div id="imagePreviewBox" style="min-height:280px; border:1px dashed var(--border-strong); border-radius:10px; display:grid; place-items:center; overflow:hidden; background:var(--card-soft);">
+                <span class="muted-small" id="imagePlaceholder">Your generated image will appear here.</span>
+                <img id="generatedImagePreview" alt="Generated artwork" class="hidden" style="width:100%; height:auto; display:block;" />
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 10: AUDIO EXTRACTOR (VIDEO TO AUDIO) -->
+        <section class="view" id="view-extractor">
+          <div class="two-col-grid">
+            <section class="card">
+              <div class="card-head">
+                <h2>Extract Audio from Video</h2>
+                <span class="status-pill connected">Local · Instant</span>
+              </div>
+              <p class="muted-small" style="margin-bottom:12px;">Select any video file (MP4, MOV, WebM, MKV) to extract its audio track directly in your browser—no upload limits or API key needed.</p>
+              <div class="settings-field">
+                <label class="field-label" for="extractorFileInput">Video File</label>
+                <input type="file" id="extractorFileInput" accept="video/*,audio/*" class="studio-input" />
+              </div>
+              <button type="button" class="btn-emerald btn-full" id="extractAudioBtn">Extract Audio (.wav)</button>
+              <p class="muted-small" id="extractorStatusMsg" style="margin-top:10px;"></p>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Extracted Audio</h2>
+                <a class="btn-emerald btn-sm" id="downloadExtractedBtn" style="display:none; text-decoration:none;" download="extracted-audio.wav">⬇ Download WAV</a>
+              </div>
+              <audio id="extractedAudioPlayer" controls class="hidden" style="width:100%; margin:12px 0;"></audio>
+              <p class="muted-small" id="extractedInfoText">Extract a video's audio track to preview, download as WAV, or send straight to Transcription.</p>
+              <div class="provider-actions" id="extractedNextActions" style="margin-top:12px; display:none;">
+                <button type="button" class="btn-secondary btn-sm" id="sendExtractedToTranscribeBtn">Transcribe This Audio</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 11. Persistent Bottom Dark Audio Player -->
+    <footer class="bottom-player" aria-label="Audio player">
+      <div class="player-expand-panel hidden" id="refineBar">
+        <div class="refine-fields">
+          <label>Trim Start (s) <input type="number" id="trimStartInput" class="player-num" min="0" step="0.1" value="0" /></label>
+          <label>Trim End (s) <input type="number" id="trimEndInput" class="player-num" min="0" step="0.1" value="0" /></label>
+          <label>Fade In (s) <input type="number" id="fadeInInput" class="player-num" min="0" max="5" step="0.1" value="0" /></label>
+          <label>Fade Out (s) <input type="number" id="fadeOutInput" class="player-num" min="0" max="5" step="0.1" value="0" /></label>
+          <label class="check-label"><input type="checkbox" id="normalizeCheck" /> Normalize Loudness</label>
+          <label class="check-label"><input type="checkbox" id="trimSilenceCheck" /> Remove Silence</label>
+        </div>
+        <div class="refine-exports">
+          <button type="button" class="player-btn-light" id="applyRefineBtn">Apply &amp; Preview</button>
+          <a class="player-btn-light" id="downloadMp3Btn" style="display:none; text-decoration:none;" download="berrylab-voice.mp3">Download MP3</a>
+          <button type="button" class="player-btn-light" id="downloadWavBtn" style="display:none;">Download WAV</button>
+          <button type="button" class="player-btn-ghost" id="copyShareBtn">Share Link</button>
+        </div>
+      </div>
+
+      <div class="player-bar-main">
+        <div class="player-left">
+          <button type="button" class="player-play-circle" id="playerPlayBtn" aria-label="Play or Pause">▶</button>
+          <button type="button" class="player-stop-circle" id="playerStopBtn" aria-label="Stop">■</button>
+          <img id="playerAvatarImg" src="assets/abeo.jpg" alt="Active Voice" class="player-avatar" />
+          <div class="player-meta-text">
+            <div class="player-voice-title" id="playerTitle">Preview: Abeo</div>
+            <div class="player-voice-sub" id="playerSub">Nigerian • English</div>
+          </div>
+        </div>
+
+        <div class="player-center">
+          <div class="waveform" id="waveform" aria-hidden="true"></div>
+          <div class="scrubber-line">
+            <span class="time-text" id="currentTimeLabel">0:00</span>
+            <input type="range" id="audioScrubber" min="0" max="100" value="0" step="0.1" aria-label="Playback progress" />
+            <span class="time-text" id="durationTimeLabel">0:00</span>
+          </div>
+        </div>
+
+        <div class="player-right">
+          <button type="button" class="player-btn-ghost" id="playerNewScriptBtn" title="Clear old script and write a new one">New Script</button>
+          <button type="button" class="player-btn-ghost" id="playbackSpeedBtn" title="Playback speed">1.0x</button>
+          <button type="button" class="player-btn-ghost" id="toggleRefineBtn">Expand</button>
+          <span class="player-status" id="playerState">Ready</span>
+          <button type="button" class="generate-cta" id="generateBtn">
+            <span id="generateBtnLabel">Generate Voiceover →</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Pronunciation Dictionary Modal -->
+  <div class="modal-backdrop hidden" id="dictionaryModal" role="dialog" aria-modal="true" aria-labelledby="dictModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="dictModalTitle">Pronunciation Dictionary</h2>
+        <button type="button" class="icon-close-btn" id="closeDictionaryBtn" aria-label="Close dictionary">×</button>
+      </div>
+      <div class="dict-form">
+        <input type="text" id="ruleFrom" class="studio-input" placeholder="Original word (e.g. BerryLab)" />
+        <input type="text" id="ruleTo" class="studio-input" placeholder="Pronunciation (e.g. Berry Lab)" />
+        <select id="ruleScopeSelect" class="studio-select" aria-label="Rule scope">
+          <option value="global">Reusable (All Projects)</option>
+          <option value="project">This Project Only</option>
+        </select>
+        <button type="button" class="btn-emerald" id="addRuleBtn">Add Entry</button>
+      </div>
+      <input type="search" id="dictSearchInput" class="studio-input" placeholder="Search dictionary entries..." aria-label="Search dictionary" />
+      <div class="dict-list" id="pronunciationList"></div>
+    </div>
+  </div>
+
+  <!-- Version History Modal -->
+  <div class="modal-backdrop hidden" id="versionsModal" role="dialog" aria-modal="true" aria-labelledby="versionsModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="versionsModalTitle">Script Version History</h2>
+        <button type="button" class="icon-close-btn" id="closeVersionsBtn" aria-label="Close version history">×</button>
+      </div>
+      <div class="dict-list" id="versionsList"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Confirmation Dialog -->
+  <div class="confirm-modal hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="confirm-dialog">
+      <h3 id="confirmModalTitle">Confirm Action</h3>
+      <p id="confirmModalMessage">Are you sure?</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn-emerald" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account / Auth Modal -->
+  <div class="confirm-modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="confirm-dialog" style="max-width:440px;">
+      <div class="modal-head" style="margin-bottom:10px;">
+        <h3 id="authModalTitle" style="margin:0;">Creator Account</h3>
+        <button type="button" class="icon-close-btn" id="closeAuthModalBtn" aria-label="Close account dialog">×</button>
+      </div>
+      <p id="authModalHint" class="muted-small" style="margin-bottom:12px;">Sign in or create a free account to sync your projects and store your own API keys privately.</p>
+      <div id="authSignedInBox" class="hidden" style="margin-bottom:12px;">
+        <div class="dash-list-row" style="cursor:default;margin-bottom:12px;">
+          <div>
+            <strong id="authUserNameDisplay">Creator</strong>
+            <small id="authUserEmailDisplay">creator@example.com</small>
+          </div>
+          <span class="status-badge status-completed" id="authUserRoleBadge">Creator</span>
+        </div>
+        <button type="button" class="btn-secondary btn-full" id="authLogoutBtn" style="margin-bottom:8px;">Sign Out</button>
+        <button type="button" class="btn-secondary btn-full" id="authDeleteAccountBtn" style="color:var(--danger);">Delete My Account</button>
+      </div>
+      <div id="authFormBox">
+        <div class="mode-switch" style="margin-bottom:12px;width:100%;">
+          <button type="button" class="mode-btn active" id="authTabLogin" style="flex:1;">Sign In</button>
+          <button type="button" class="mode-btn" id="authTabRegister" style="flex:1;">Create Account</button>
+        </div>
+        <div class="delivery-controls">
+          <div class="filter-field hidden" id="authNameWrap">
+            <label for="authNameInput">Your Name</label>
+            <input type="text" id="authNameInput" class="studio-input" placeholder="e.g. Samuel" />
+          </div>
+          <div class="filter-field">
+            <label for="authEmailInput">Email</label>
+            <input type="email" id="authEmailInput" class="studio-input" placeholder="you@example.com" />
+          </div>
+          <div class="filter-field">
+            <label for="authPasswordInput">Password (min 6 chars)</label>
+            <input type="password" id="authPasswordInput" class="studio-input" placeholder="••••••••" />
+          </div>
+          <p class="muted-small hidden" id="authErrorMsg" style="color:var(--danger);"></p>
+          <button type="button" class="btn-emerald btn-full" id="authSubmitBtn">Sign In</button>
+          <a href="/" id="authBackLandingLink" class="muted-small" style="text-align:center;display:block;margin-top:6px;text-decoration:none;">← Back to Landing Page &amp; Audio Demos</a>
+          <a href="/privacy.html" target="_blank" rel="noopener" class="muted-small" style="text-align:center;display:block;margin-top:4px;text-decoration:none;">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
